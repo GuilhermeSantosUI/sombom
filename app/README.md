@@ -1,6 +1,6 @@
-# SomBom — entrega 4/5
+# SomBom — entrega 5/5
 
-Projeto Flutter com dados simulados e persistência local. Integrado até a parte de Emily: login, cadastro, recuperação, perfil e ajustes.
+Projeto Flutter com dados simulados e persistência local. Integrado até a parte de Kailaine: feed, busca, comentários, notificações e proteção.
 
 Para executar, dentro de app: flutter pub get e flutter run -d chrome. Para validar: flutter analyze e flutter test.
 

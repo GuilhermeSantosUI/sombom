@@ -1,5 +1,3 @@
-// Campos e rotas reservados para as próximas entregas da equipe.
-// ignore_for_file: unused_field, unused_element, prefer_final_fields
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
@@ -16,6 +14,8 @@ part 'modules/medidor/screens.dart';
 part 'modules/mapa/screens.dart';
 part 'modules/conta/auth.dart';
 part 'modules/conta/profile.dart';
+part 'modules/comunidade/screens.dart';
+part 'modules/comunidade/protection.dart';
 
 class SomBomApp extends StatefulWidget {
   const SomBomApp({super.key, this.initialScreen, this.state});
@@ -440,9 +440,9 @@ class _SomBomAppState extends State<SomBomApp> with WidgetsBindingObserver {
   Widget _body() => switch (screen) {
     DemoScreen.login => _login(),
     DemoScreen.register => _register(),
-    DemoScreen.feed => _records(),
+    DemoScreen.feed => _feed(),
     DemoScreen.search => _search(),
-    DemoScreen.detail => _recordDetail(),
+    DemoScreen.detail => _detail(),
     DemoScreen.notifications => _notifications(),
     DemoScreen.profile => _profile(),
     DemoScreen.editProfile => _editProfile(),
@@ -548,163 +548,4 @@ class _SomBomAppState extends State<SomBomApp> with WidgetsBindingObserver {
       ),
     ),
   );
-  Widget _records() => _scroll([
-    if (data.storageError) ...[
-      _text(
-        'Não foi possível acessar o armazenamento. Os registros desta sessão continuam disponíveis.',
-        color: Design.red,
-      ),
-      _gap(16),
-    ],
-    if (data.reports.isEmpty) ...[
-      _text('Nenhum relato salvo', size: 20, weight: FontWeight.w700),
-      _gap(8),
-      _text('Registre um incômodo fictício para testar o fluxo.'),
-      _gap(16),
-      DemoButton(
-        'Criar relato',
-        onPressed: () => _update(
-          () => _history
-            ..clear()
-            ..add(DemoScreen.report),
-        ),
-      ),
-    ],
-    ...data.reports.map(
-      (report) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: TapTarget(
-          label: 'Abrir relato ${report.id}',
-          onTap: () {
-            _selectedReportId = report.id;
-            _go(DemoScreen.detail);
-          },
-          child: DemoCard(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _text(report.displayTitle, weight: FontWeight.w700),
-                      _gap(6),
-                      _text(
-                        '${report.intensity} · ${DemoState.region(report.regionId).name}',
-                        size: 12,
-                        color: Design.muted,
-                      ),
-                    ],
-                  ),
-                ),
-                DbBadge('${report.level} dB', color: noiseColor(report.level)),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-  ]);
-  Widget _recordDetail() {
-    final report = data.report(_selectedReportId);
-    if (report == null) {
-      return _scroll([
-        _text('Este relato não está mais disponível.'),
-        TextButton(onPressed: _back, child: const Text('Voltar')),
-      ]);
-    }
-    return _scroll([
-      DemoCard(
-        child: Row(
-          children: [
-            Expanded(
-              child: _text(
-                '${report.level} dB',
-                size: 36,
-                weight: FontWeight.w800,
-                color: noiseColor(report.level),
-              ),
-            ),
-            DbBadge(
-              DemoState.classification(report.level),
-              color: noiseColor(report.level),
-            ),
-          ],
-        ),
-      ),
-      _gap(16),
-      _text(report.displayTitle, size: 20, weight: FontWeight.w700),
-      _gap(10),
-      _text(
-        '${report.when.day}/${report.when.month}/${report.when.year} · ${report.when.hour.toString().padLeft(2, '0')}:${report.when.minute.toString().padLeft(2, '0')}',
-      ),
-      _gap(8),
-      _text(
-        report.anonymous ? 'Relato anônimo' : report.author,
-        size: 12,
-        color: Design.muted,
-      ),
-      _gap(16),
-      _text(report.note.isEmpty ? 'Sem observação adicional.' : report.note),
-      _gap(24),
-      DemoButton(
-        'Excluir relato',
-        destructive: true,
-        onPressed: () => _deleteRecord(report),
-      ),
-    ]);
-  }
-
-  Future<void> _deleteRecord(DemoReport report) async {
-    final confirmed = await showDialog<bool>(
-      context: _ui,
-      builder: (context) => AlertDialog(
-        title: const Text('Excluir este relato?'),
-        content: const Text(
-          'Você poderá desfazer a exclusão pela mensagem de confirmação.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Excluir'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
-    data.deleteReport(report.id);
-    _update(
-      () => _history
-        ..clear()
-        ..add(DemoScreen.feed),
-    );
-    _messenger.currentState
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: const Text('Relato excluído.'),
-          action: SnackBarAction(
-            label: 'Desfazer',
-            onPressed: () => data.restoreReport(report),
-          ),
-        ),
-      );
-  }
-}
-
-extension _PendingModules on _SomBomAppState {
-  Widget _search() => _pending('Comunidade — entrega da Kailaine');
-  Widget _notifications() => _pending('Comunidade — entrega da Kailaine');
-  Widget _protection() => _pending('Comunidade — entrega da Kailaine');
-  Widget _commentBar() => const SizedBox.shrink();
-  Widget _pending(String title) => _scroll([
-    _text(title, size: 20),
-    _gap(16),
-    DemoButton('Registrar relato', onPressed: () => _go(DemoScreen.report)),
-    _gap(12),
-    DemoButton('Meus registros', onPressed: () => _go(DemoScreen.feed)),
-  ]);
 }
