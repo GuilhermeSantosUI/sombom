@@ -272,9 +272,16 @@ extension _ReportModule on _SomBomAppState {
         ),
         title: const Text('Relato registrado'),
         content: Text(
-          '${DemoState.region(saved.regionId).name} · ${saved.level} dB simulados\nO registro foi salvo neste dispositivo.',
+          '${DemoState.region(saved.regionId).name} · ${saved.level} dB simulados\nO feed, o perfil e o mapa já foram atualizados.',
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _openMap(saved.regionId);
+            },
+            child: const Text('Ver no mapa'),
+          ),
           FilledButton(
             onPressed: () {
               Navigator.pop(context);
@@ -289,10 +296,10 @@ extension _ReportModule on _SomBomAppState {
               _update(
                 () => _history
                   ..clear()
-                  ..add(DemoScreen.report),
+                  ..add(DemoScreen.feed),
               );
             },
-            child: const Text('Novo relato'),
+            child: const Text('Ver no feed'),
           ),
         ],
       ),

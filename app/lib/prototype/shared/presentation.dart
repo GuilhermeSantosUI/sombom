@@ -1,5 +1,3 @@
-// Componentes compartilhados usados nas proximas entregas.
-// ignore_for_file: unused_element
 part of '../app.dart';
 
 extension _SharedPresentation on _SomBomAppState {
