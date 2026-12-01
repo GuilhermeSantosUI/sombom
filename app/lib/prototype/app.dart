@@ -13,6 +13,7 @@ export 'demo_state.dart' show DemoScreen, DemoState;
 part 'shared/presentation.dart';
 part 'modules/relatos/screens.dart';
 part 'modules/medidor/screens.dart';
+part 'modules/mapa/screens.dart';
 
 class SomBomApp extends StatefulWidget {
   const SomBomApp({super.key, this.initialScreen, this.state});
@@ -693,7 +694,6 @@ class _SomBomAppState extends State<SomBomApp> with WidgetsBindingObserver {
 }
 
 extension _PendingModules on _SomBomAppState {
-  Widget _map() => _pending('Mapa — entrega do Felipe');
   Widget _login() => _pending('Conta — entrega da Emily');
   Widget _register() => _pending('Conta — entrega da Emily');
   Widget _profile() => _pending('Conta — entrega da Emily');
