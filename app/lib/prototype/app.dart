@@ -14,6 +14,8 @@ part 'shared/presentation.dart';
 part 'modules/relatos/screens.dart';
 part 'modules/medidor/screens.dart';
 part 'modules/mapa/screens.dart';
+part 'modules/conta/auth.dart';
+part 'modules/conta/profile.dart';
 
 class SomBomApp extends StatefulWidget {
   const SomBomApp({super.key, this.initialScreen, this.state});
@@ -87,7 +89,7 @@ class _SomBomAppState extends State<SomBomApp> with WidgetsBindingObserver {
     _history = [
       widget.initialScreen ??
           DemoScreen.values.where((s) => s.name == requested).firstOrNull ??
-          DemoScreen.report,
+          DemoScreen.login,
     ];
   }
 
@@ -694,13 +696,6 @@ class _SomBomAppState extends State<SomBomApp> with WidgetsBindingObserver {
 }
 
 extension _PendingModules on _SomBomAppState {
-  Widget _login() => _pending('Conta — entrega da Emily');
-  Widget _register() => _pending('Conta — entrega da Emily');
-  Widget _profile() => _pending('Conta — entrega da Emily');
-  Widget _editProfile() => _pending('Conta — entrega da Emily');
-  Widget _settings() => _pending('Conta — entrega da Emily');
-  Future<void> _forgotPassword() =>
-      _message('Conta', 'Disponível após a entrega da Emily.');
   Widget _search() => _pending('Comunidade — entrega da Kailaine');
   Widget _notifications() => _pending('Comunidade — entrega da Kailaine');
   Widget _protection() => _pending('Comunidade — entrega da Kailaine');
